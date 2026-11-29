@@ -368,25 +368,20 @@ hazaniaImportante(Pueblo, Hazania, Anio):-
         recuerda(Persona, Hazania, Anio)
     ).
 
-sinRepetidos([], []).
-sinRepetidos([Cabeza|Cola], Filtrado):-
-    member(Cabeza, Cola),
-    sinRepetidos(Cola, Filtrado).
-sinRepetidos([Cabeza|Cola], [Cabeza|Filtrado]):-
-    not(member(Cabeza, Cola)),
-    sinRepetidos(Cola, Filtrado).
+puebloMusical(Pueblo, Anio) :-
+    seRecuerdaEnPueblo(Pueblo, _, Anio),
+    findall(Hazania, seRecuerdaEnPueblo(Pueblo, Hazania, Anio), ListaHazanias),
+    list_to_set(ListaHazanias, HazaniasUnicas),
+    findall(Hazania, (seRecuerdaEnPueblo(Pueblo, Hazania, Anio), conoce(_, _, cancion, Hazania, _, _)), ListaCancion),
+    list_to_set(ListaCancion, CancionesUnicas),
+    length(HazaniasUnicas, Total),
+    length(CancionesUnicas, CountCancion),
+    CountCancion * 2 > Total.
 
-
-puebloMusical(Pueblo, Anio):-
-    findall(Hazania, seRecuerdaEnPueblo(Pueblo, Hazania, Anio), Hazanias),
-    sinRepetidos(Hazanias, HazaniasFiltradas),
-    findall(Hazania, ( seRecuerdaEnPueblo(Pueblo, Hazania, Anio),conoce(_, _, cancion, Hazania, _, _) ), HazaniasCancion),
-    sinRepetidos(HazaniasCancion, HazaniasCancionFiltradas),
-
-    length(HazaniasFiltradas, Total),
-    length(HazaniasCancionFiltradas, ConCancion),
-
-    ConCancion * 2 > Total.
-
-puebloTiemposSinPrecedentes(Pueblo, Anio):-
+puebloTiemposSinPrecedentes(Pueblo, Anio) :-
+    seRecuerdaEnPueblo(Pueblo, _, Anio), 
+    not (
+        hazaniaImportante(Pueblo, Hazania, Anio),
+        not ( habitante(Persona, Pueblo, _, _), conoce(Persona, _, presencio, Hazania, _, _) )
+    ).
     forall( hazaniaImportante(Pueblo, Hazania, Anio),( habitante(Persona, Pueblo, _, _),conoce(Persona, _, presencio, Hazania, _, _) ) ).
