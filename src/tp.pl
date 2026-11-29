@@ -294,10 +294,10 @@ test("Pueblo es musical si la mayoria de sus Hazañas recordadas son por cancion
 test("Pueblo con menos de la mitad de hazañas recordadas musicalmente no es musical", fail):-
     puebloMusical(weise, 1400).
 
-test(""):-
+test("Un pueblo vive tiempos sin precedentes si todas sus hazañas importantes las presenció alguien del pueblo"):-
     puebloTiemposSinPrecedentes(klares, 1395).
 
-test("", fail):-
+test("Un pueblo no vive tiempos sin precedentes si nadie del pueblo presenció alguna de sus hazañas importantes", fail):-
     puebloTiemposSinPrecedentes(weise, 1400).
 
 % Tests 5
