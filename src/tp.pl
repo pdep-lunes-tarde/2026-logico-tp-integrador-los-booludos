@@ -148,41 +148,30 @@ participo(Persona, Hazania):-
 % Punto 6
 
 dreamTeam(Heroe, Equipo):-
-    esHeroe(Heroe),
-    findall(Antecesor, (esAntecesor(Antecesor, Heroe), Antecesor \= Heroe), AntecesoresConRepetidos),
-    list_to_set(AntecesoresConRepetidos, Antecesores),
+    antecesoresEnCadena(Antecesores, Heroe),
     subconjunto(Antecesores, SubAntecesores),
     SubAntecesores \= [],
     mismoConjunto([Heroe|SubAntecesores], Equipo).
 
-esAntecesor(Antecesor, Heroe):-
-    esAntecesor(Antecesor, Heroe, [Heroe]).
-esAntecesor(Antecesor, Heroe, _):-
-    findall(Inspiradores, inspiro(Inspiradores, Heroe), InspiradoresRepetidos),
-    list_to_set(InspiradoresRepetidos, InspiradoresUnicos),
-    member(Antecesor, InspiradoresUnicos).
-esAntecesor(Antecesor, Heroe, Vistos):-
-    findall(Inspiradores, inspiro(Inspiradores, Heroe), InspiradoresRepetidos),
-    list_to_set(InspiradoresRepetidos, InspiradoresUnicos),
-    member(Intermedio, InspiradoresUnicos),
-    not(member(Intermedio, Vistos)),
-    esAntecesor(Antecesor, Intermedio, [Intermedio|Vistos]).
+antecesoresEnCadena(Antecesores, Heroe):-
+    cadenaDeInspiracion(_, Cadena),
+    append(Antecesores, [Heroe], Cadena).
 
 subconjunto([], []).
-subconjunto([_|RestoAntecesores], SubconjuntoRestoAntecesores):-
-    subconjunto(RestoAntecesores, SubconjuntoRestoAntecesores).
-subconjunto([Antecesor|RestoAntecesores], [Antecesor|SubconjuntoRestoAntecesores]):-
-    subconjunto(RestoAntecesores, SubconjuntoRestoAntecesores).
+subconjunto([_|RestoAntecesores], AntecesoresElegidos):-
+    subconjunto(RestoAntecesores, AntecesoresElegidos).
+subconjunto([Antecesor|RestoAntecesores], [Antecesor|AntecesoresElegidos]):-
+    subconjunto(RestoAntecesores, AntecesoresElegidos).
 
-mismoConjunto(Lista1, Lista2):-
-    length(Lista1, N),
-    length(Lista2, N),
-    contieneATodos(Lista1, Lista2).
+mismoConjunto(Integrantes, Equipo):-
+    length(Integrantes, CantidadIntegrantes),
+    length(Equipo, CantidadIntegrantes),
+    contieneATodos(Integrantes, Equipo).
 
 contieneATodos([], _).
-contieneATodos([Elemento|Resto], Lista):-
-    member(Elemento, Lista),
-    contieneATodos(Resto, Lista).
+contieneATodos([Integrante|RestoIntegrantes], Equipo):-
+    member(Integrante, Equipo),
+    contieneATodos(RestoIntegrantes, Equipo).
 
 % Tests 1
 
