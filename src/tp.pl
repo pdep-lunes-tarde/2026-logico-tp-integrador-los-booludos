@@ -380,8 +380,8 @@ puebloMusical(Pueblo, Anio) :-
 
 puebloTiemposSinPrecedentes(Pueblo, Anio) :-
     seRecuerdaEnPueblo(Pueblo, _, Anio), 
-    not (
+    not(
         hazaniaImportante(Pueblo, Hazania, Anio),
-        not ( habitante(Persona, Pueblo, _, _), conoce(Persona, _, presencio, Hazania, _, _) )
-    ).
+        not( habitante(Persona, Pueblo, _, _), conoce(Persona, _, presencio, Hazania, _, _) )
+        ).
     forall( hazaniaImportante(Pueblo, Hazania, Anio),( habitante(Persona, Pueblo, _, _),conoce(Persona, _, presencio, Hazania, _, _) ) ).
