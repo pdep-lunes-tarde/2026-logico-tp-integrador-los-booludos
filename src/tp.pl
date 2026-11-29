@@ -384,4 +384,3 @@ puebloTiemposSinPrecedentes(Pueblo, Anio) :-
         hazaniaImportante(Pueblo, Hazania, Anio),
         not(( habitante(Persona, Pueblo, _, _), conoce(Persona, _, presencio, Hazania, _, _) ))
         )).
-    forall( hazaniaImportante(Pueblo, Hazania, Anio),( habitante(Persona, Pueblo, _, _),conoce(Persona, _, presencio, Hazania, _, _) ) ).
