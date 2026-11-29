@@ -118,8 +118,8 @@ inspiro(Inspirador, Inspirado):-
     esHeroe(Inspirador),
     esHeroe(Inspirado),
     Inspirador \= Inspirado,
-    conocioAlgunaVez(Inspirado, Hazania),
-    participo(Inspirador, Hazania).
+    conoce (Inspirado, _, _, Hazania, Inspiradores, _),
+    member(Inspirador, Inspiradores).
 
 heroesQueInspiraron(Inspirado, Inspiradores):-
     esHeroe(Inspirado),
