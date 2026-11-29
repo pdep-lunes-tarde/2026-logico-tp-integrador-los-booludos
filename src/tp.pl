@@ -375,8 +375,8 @@ puebloMusical(Pueblo, Anio) :-
     findall(Hazania, (seRecuerdaEnPueblo(Pueblo, Hazania, Anio), conoce(_, _, cancion, Hazania, _, _)), ListaCancion),
     list_to_set(ListaCancion, CancionesUnicas),
     length(HazaniasUnicas, Total),
-    length(CancionesUnicas, CountCancion),
-    CountCancion * 2 > Total.
+    length(CancionesUnicas, CantCanciones),
+    CantCanciones * 2 > Total.
 
 puebloTiemposSinPrecedentes(Pueblo, Anio) :-
     seRecuerdaEnPueblo(Pueblo, _, Anio), 
